@@ -4,8 +4,12 @@ export db_password=$SENAITE_DB_PASSWORD
 
 echo "Creating '$db_username' user and '$db_name' database..."
 
-createuser ${db_username}
-createdb ${db_name}
+createuser -- "$db_username"
+createdb -- "$db_name"
 
-psql -d ${db_name} -c "alter user ${db_username} with password '${db_password}';"
-psql -d ${db_name} -c "grant all privileges on database ${db_name} to ${db_username};"
+psql -X -v ON_ERROR_STOP=1 -d "$db_name" \
+    -v db_name="$db_name" -v db_username="$db_username" -v db_password="$db_password" <<'SQL'
+ALTER USER :"db_username" WITH PASSWORD :'db_password';
+GRANT ALL PRIVILEGES ON DATABASE :"db_name" TO :"db_username";
+GRANT USAGE, CREATE ON SCHEMA public TO :"db_username";
+SQL
