@@ -32,7 +32,7 @@
 
     <!-- Dependency versions -->
     <ozoneDistroVersion>1.0.0-SNAPSHOT</ozoneDistroVersion>
-    <ozoneDockerComposeVersion>1.4.0-SNAPSHOT</ozoneDockerComposeVersion>
+    <ozoneDockerComposeVersion>1.4.0</ozoneDockerComposeVersion>
 
     <!-- Classifier for the dependency report artifact -->
     <dependencyReportClassifier>dependencies</dependencyReportClassifier>
