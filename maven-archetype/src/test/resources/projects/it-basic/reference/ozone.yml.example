@@ -1,0 +1,49 @@
+# Example Ozone configuration for this child distribution.
+#
+# This project does not ship an active ozone.yml: by default, the Ozone
+# distribution's own ozone.yml is used as-is. To customize this distro,
+# rename this file to 'ozone.yml' at the project root.
+#
+# When present, the distro's ozone.yml is copied into the built artifact
+# wholesale and its sections are resolved at build time (mvn package)
+# against the parent Ozone distribution:
+#   - 'selection:' is NOT merged: it fully replaces the Ozone selection, so
+#     it must list every app and addon this distro runs;
+#   - 'vars:' and 'model-overrides:' ARE merged over the Ozone defaults:
+#     every value declared here overrides the Ozone default, and anything
+#     not declared here falls back to the Ozone defaults (see the
+#     ozone.yml at the root of the Ozone distribution).
+#
+# Top-level sections:
+#   selection:        which apps, addons and integrations this distro runs
+#   vars:             this distro's overrides of the distribution vars
+#   model-overrides:  overrides of the compose model itself
+
+# ---------------------------------------------------------------------------
+# selection: what this distro runs (replaces the Ozone selection wholesale).
+# Integrations activate automatically when all their required apps are
+# selected. Trim this list to choose what runs, or toggle addons, e.g. to
+# disable the demo data: 'demo-data: false'.
+# ---------------------------------------------------------------------------
+selection:
+  apps:
+    - openmrs
+    - odoo
+    - senaite
+    - keycloak
+  addons:
+    proxy: true
+    demo-data: true
+
+# ---------------------------------------------------------------------------
+# vars: this distro's overrides of the distribution vars. Same structure as
+# the Ozone ozone.yml: apps / integrations / addons / databases blocks, each
+# with common: (values) and paths: (locations). Declare only what differs
+# from the Ozone defaults.
+# ---------------------------------------------------------------------------
+# vars:
+#   apps:
+#     openmrs:
+#       common:
+#         # Default locale of the OpenMRS SPA (Ozone default: en)
+#         SPA_DEFAULT_LOCALE: en

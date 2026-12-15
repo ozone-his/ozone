@@ -58,7 +58,7 @@ under the License.
       <includes>
         <include>gitignore</include>
         <include>LICENSE</include>
-        <include>ozone.yml</include>
+        <include>ozone.yml.example</include>
       </includes>
     </fileSet>
     <fileSet filtered="true">
