@@ -3,8 +3,6 @@ import java.nio.file.Paths
 import java.util.logging.Logger
 import java.util.zip.ZipInputStream
 
-import groovy.util.XmlParser
-
 // directory of the newly created project
 projectDirectory = Paths.get(request.outputDirectory, request.artifactId);
 
