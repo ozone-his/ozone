@@ -62,7 +62,7 @@
     <eipOdooOpenElisArtifactId>eip-odoo-openelis</eipOdooOpenElisArtifactId>
 
     <!-- Ozone Analytics Queries -->
-    <analyticsQueriesVersion>1.3.0</analyticsQueriesVersion>
+    <analyticsQueriesVersion>1.4.0</analyticsQueriesVersion>
     <analyticsQueriesArtifactId>analytics-queries</analyticsQueriesArtifactId>
 
     <openelisDockerVersion>3.2.1.2</openelisDockerVersion>
