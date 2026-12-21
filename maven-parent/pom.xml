@@ -521,7 +521,7 @@
         <!-- Groovy template version-->
         <groovyTemplatesVersion>3.0.22</groovyTemplatesVersion>
         <!-- Ozone Bundled version-->
-        <ozoneBundledDocker>1.0.0-SNAPSHOT</ozoneBundledDocker>
+        <ozoneBundledDocker>1.4.0</ozoneBundledDocker>
         <!-- Fabric8 Docker Maven Plugin version-->
         <dockerMavenPlugin>0.45.0</dockerMavenPlugin>
         <!-- Docker push registry-->
