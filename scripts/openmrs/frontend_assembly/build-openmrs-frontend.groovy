@@ -6,6 +6,11 @@ def refAppConfigFile = Paths.get("${project.build.directory}", "openmrs_frontend
 def slurper = new groovy.json.JsonSlurper()
 def refAppConfig = slurper.parse(refAppConfigFile)
 def openmrsVersion = refAppConfig["coreVersion"] ?: "next"
+// @carbon/react@1.122.0 was published without icons/index.js and icons/index.esm.js,
+// so imports of `@carbon/react/icons` from @openmrs/esm-styleguide fail to resolve.
+// Pin the last release that still ships those files. The exact version also stops
+// npm from selecting 1.122.0 through the ^1.92.1 range on the app shell.
+def carbonReactVersion = "1.121.0"
 def outputDirectory = "${project.groupId}" == "com.ozonehis" && "${project.artifactId}" == "ozone-distro" ?
     "${project.build.directory}/${project.artifactId}-${project.version}/binaries/openmrs/frontend" :
     "${project.build.directory}/${project.artifactId}-${project.version}/distro/binaries/openmrs/frontend"
@@ -56,7 +61,7 @@ if (shouldBuildFrontend) {
     log.info("Running build command...")
     log.info("Using OpenMRS Frontend Core Version for build: ${openmrsVersion}")
 
-    def buildProcess = "npx --legacy-peer-deps openmrs@${openmrsVersion} build --config-url \$SPA_CONFIG_URLS --default-locale \$SPA_DEFAULT_LOCALE --target ${outputDirectory}".execute()
+    def buildProcess = "npx --legacy-peer-deps --package openmrs@${openmrsVersion} --package @carbon/react@${carbonReactVersion} openmrs build --config-url \$SPA_CONFIG_URLS --default-locale \$SPA_DEFAULT_LOCALE --target ${outputDirectory}".execute()
     buildProcess.consumeProcessOutput(System.out, System.err)
     buildProcess.waitFor()
 
